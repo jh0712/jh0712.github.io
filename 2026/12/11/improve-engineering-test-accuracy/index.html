@@ -1,0 +1,1141 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-TW" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Kite">
+  <meta name="keywords" content="Laravel, PHP, API 設計, Elasticsearch, 後端開發, 工程實踐, Linux, Claude Code, 重構">
+  
+    <meta name="description" content="很多人談測試準確性，會直接從「測試案例寫得夠不夠多」開始。但我這一年的體會是：測試會不準，很多時候不是測試寫錯，而是要驗證的東西一開始就沒講清楚。 所以我現在的流程主軸是「控制需求的產生」，再用 AI 在每一層設關卡，像漏斗一樣，讓問題盡量在越前面被攔下來。這篇整理我目前實際在用的做法。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="如何提高工程測試的準確性：從控制需求開始，用 AI 建一個層層把關的驗證漏斗">
+<meta property="og:url" content="https://jh0712.github.io/2026/12/11/improve-engineering-test-accuracy/index.html">
+<meta property="og:site_name" content="Kite Blog">
+<meta property="og:description" content="很多人談測試準確性，會直接從「測試案例寫得夠不夠多」開始。但我這一年的體會是：測試會不準，很多時候不是測試寫錯，而是要驗證的東西一開始就沒講清楚。 所以我現在的流程主軸是「控制需求的產生」，再用 AI 在每一層設關卡，像漏斗一樣，讓問題盡量在越前面被攔下來。這篇整理我目前實際在用的做法。">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-11T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T16:47:47.477Z">
+<meta property="article:author" content="Kite">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="工程實踐">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="測試">
+<meta property="article:tag" content="驗證">
+<meta property="article:tag" content="Code Review">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>如何提高工程測試的準確性：從控制需求開始，用 AI 建一個層層把關的驗證漏斗 - Kite Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"jh0712.github.io","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>KH</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首頁</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>歸檔</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分類</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>標籤</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/resume/" target="_self">
+                <i class="iconfont icon-briefcase"></i>
+                <span>經歷</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>關於</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首頁</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>歸檔</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分類</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>標籤</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/resume/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-briefcase"></i>
+                  <span>經歷</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>關於</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜尋</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="開燈"
+               data-label-dark="關燈">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">關燈</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="如何提高工程測試的準確性：從控制需求開始，用 AI 建一個層層把關的驗證漏斗"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-11 10:00" pubdate>
+          2026年12月11日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          6k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          51 分鐘
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">如何提高工程測試的準確性：從控制需求開始，用 AI 建一個層層把關的驗證漏斗</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>很多人談測試準確性，會直接從「測試案例寫得夠不夠多」開始。但我這一年的體會是：<strong>測試會不準，很多時候不是測試寫錯，而是要驗證的東西一開始就沒講清楚。</strong> 所以我現在的流程主軸是「控制需求的產生」，再用 AI 在每一層設關卡，像漏斗一樣，讓問題盡量在越前面被攔下來。這篇整理我目前實際在用的做法。</p>
+</blockquote>
+<span id="more"></span>
+
+<h2 id="先講結論：測試準確性是整條流程的結果"><a href="#先講結論：測試準確性是整條流程的結果" class="headerlink" title="先講結論：測試準確性是整條流程的結果"></a>先講結論：測試準確性是整條流程的結果</h2><p>「測試準不準」通常有兩種失敗：</p>
+<ul>
+<li><strong>假陽性（測試過了，但其實是壞的）</strong>：測到的不是使用者真正會碰到的行為，或測試本身在改動前就會過。</li>
+<li><strong>漏測（根本沒測到）</strong>：需求沒有被拆清楚，有些行為根本沒人想到要驗。</li>
+</ul>
+<p>這兩種失敗，大部分都不是在寫測試的那一刻才發生的，而是更早：需求模糊、範圍太大、驗收條件寫不出來。等到 CI 或 staging 才發現，修正成本已經很高。</p>
+<p>所以我把整個流程設計成一個漏斗，每一層負責攔下不同類型的問題：</p>
+<pre><code class=" mermaid">flowchart TD
+    A[&quot;新需求 / Bug / Refactor&quot;] --&gt; B[&quot;1. 需求拆解&lt;br/&gt;subagent 蒐集現況與數據&quot;]
+    B --&gt; C[&quot;2. 決策表&lt;br/&gt;問題 + 建議方案，一次問完&quot;]
+    C --&gt; D[&quot;3. 切片&lt;br/&gt;確認爆炸範圍與影響範圍&quot;]
+    D --&gt; E[&quot;4. 開發&lt;br/&gt;前端分層 / 後端 Clean Architecture&quot;]
+    E --&gt; F[&quot;5. Local E2E 驗證&lt;br/&gt;AI 自己起前後端 + agent-browser&quot;]
+    F --&gt; G[&quot;6. AI co-review&lt;br/&gt;兩個不同 model、乾淨 context&quot;]
+    G --&gt; H[&quot;7. PR review agents&lt;br/&gt;model review / PR 描述完整性 / 安全與品質&quot;]
+    H --&gt; I[&quot;8. CI 完整測試&quot;]
+    I --&gt; J[&quot;9. Staging 最終測試&quot;]
+    J --&gt; K[&quot;Production&quot;]
+</code></pre>
+
+<p>越上面的關卡越便宜，越下面的關卡越接近真實環境。下面一層一層說明。</p>
+<h2 id="第一層：控制需求的產生"><a href="#第一層：控制需求的產生" class="headerlink" title="第一層：控制需求的產生"></a>第一層：控制需求的產生</h2><p>我自己寫了一個 <code>work-breakdown</code> skill，作為所有工作的入口。它會先判斷這次的工作屬於哪一種類型，每種類型有自己的流程（我叫它「食譜」）：</p>
+<table>
+<thead>
+<tr>
+<th>類型</th>
+<th>判斷訊號</th>
+<th>研究重點</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Feature</td>
+<td>使用者會看到新的行為，或行為會改變</td>
+<td>現在怎麼做、哪些地方會被影響</td>
+</tr>
+<tr>
+<td>Bug</td>
+<td>現有行為不符合預期</td>
+<td>先確認預期行為，再找根因與重現方式</td>
+</tr>
+<tr>
+<td>Refactor</td>
+<td>行為不變，改的是結構或實作</td>
+<td>現在有哪些呼叫端、要先鎖住什麼行為</td>
+</tr>
+</tbody></table>
+<p>（實際上還有 case-study 和 upgrade 兩種，這裡先聚焦在最常見的三種。）</p>
+<p>不管哪一種，核心做法都一樣：<strong>派 subagent 去相關的 repo 蒐集資料，或去查對應的數據，再把結果統整起來。</strong> 例如：</p>
+<ul>
+<li>一個 subagent 去前端 repo 找這個頁面目前的元件、route、tracking event。</li>
+<li>一個 subagent 去後端 repo 找對應的 API、use case、資料表結構。</li>
+<li>需要的話，再派一個去查數據：這個功能現在有多少人在用、錯誤發生的頻率是多少。</li>
+</ul>
+<p>這一步的重點是<strong>讓「現況」變成有證據的文件</strong>，而不是憑印象。很多測試不準，是因為開發者以為系統是 A 這樣運作，但實際上是 B。測試照著 A 寫，自然會測錯地方。</p>
+<p>而用 subagent 的另一個好處是：每個 subagent 只帶回結論，不會把幾十個檔案的內容塞進主要對話的 context，主線可以保持乾淨，專心在判斷上。</p>
+<h2 id="第二層：決策表，一次把問題問完"><a href="#第二層：決策表，一次把問題問完" class="headerlink" title="第二層：決策表，一次把問題問完"></a>第二層：決策表，一次把問題問完</h2><p>研究完之後，AI 不會直接開始寫 code，而是先列出這個需求還沒確定的地方，整理成一張決策表，讓我<strong>一次回答</strong>。</p>
+<p>每一題都不是只丟一個問題給我，而是用「問題 + 建議方案」的格式：</p>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>問題</td>
+<td>一句話，加上為什麼需要決定</td>
+</tr>
+<tr>
+<td>選項</td>
+<td>A &#x2F; B &#x2F; C，每個選項的影響、成本、之後能不能回頭改</td>
+</tr>
+<tr>
+<td>建議</td>
+<td>建議哪一個，理由要引用剛才研究到的證據</td>
+</tr>
+<tr>
+<td>類型</td>
+<td>「阻擋」：沒答案就不能動工；「可用預設值」：先照建議做，之後可以改</td>
+</tr>
+<tr>
+<td>預設值</td>
+<td>沒有回覆時採用哪個選項</td>
+</tr>
+</tbody></table>
+<p>這樣做有幾個效果：</p>
+<ol>
+<li><strong>加速釐清方向。</strong> 我不用一來一回地跟 AI 對話十幾輪，通常一次回覆就能把方向定下來，而且大部分題目我只要回「照建議」。</li>
+<li><strong>能從 code 查到的問題不會拿來問我。</strong> AI 會先自己查證，查得到的寫進「已查證的前提」，只有真的需要人判斷的才列成題目。</li>
+<li><strong>決策會留下紀錄。</strong> 後面寫驗收條件、寫測試、review 的時候，都可以回頭對照「當初決定的是什麼」。</li>
+</ol>
+<p>最後這點對測試準確性特別重要：<strong>測試要驗證的，應該是決策的結果，而不是開發者當下的理解。</strong> 有了決策紀錄，測試案例就有一個明確的依據。</p>
+<h2 id="第三層：切片，確認爆炸範圍與影響範圍"><a href="#第三層：切片，確認爆炸範圍與影響範圍" class="headerlink" title="第三層：切片，確認爆炸範圍與影響範圍"></a>第三層：切片，確認爆炸範圍與影響範圍</h2><p>方向確定後，下一步是做範圍的切片。切片的目標不是讓 PR 變小（雖然結果通常會變小），而是讓<strong>每一片都能單獨上線、單獨驗證、單獨回滾</strong>。</p>
+<p>每一片我會確認兩件事：</p>
+<ul>
+<li><strong>影響範圍</strong>：這一片會改到哪些地方？哪些頁面、API、資料、event 會被碰到？</li>
+<li><strong>爆炸範圍</strong>：如果這一片壞掉，最糟會發生什麼事？是資料沒顯示、顯示錯人的資料，還是重複付款、重複送出申請、第三方帳號被封鎖？</li>
+</ul>
+<p>這兩個概念很容易混在一起，但它們回答的是不同的問題。影響範圍決定<strong>要測哪些地方</strong>，爆炸範圍決定<strong>要測得多仔細、要不要隔離</strong>。例如金流、權限、tracking、刪除資料這類不可逆的部分，我會讓它單獨成為一片，用更嚴格的方式驗證。</p>
+<p>每一片也會寫好自己的驗收條件、不能改變的既有行為，以及驗證方式。這些東西在後面的 local 驗證和 PR review 會直接被拿來用。</p>
+<p><strong>一個 PR 就是一個切片。</strong> 這讓後面每一層的驗證都有一個清楚、有限的範圍：reviewer（不管是人還是 AI）知道這個 PR 要驗的是哪幾條驗收條件，而不是面對一個什麼都改了一點的大 PR。</p>
+<h2 id="第四層：用架構讓測試有清楚的邊界"><a href="#第四層：用架構讓測試有清楚的邊界" class="headerlink" title="第四層：用架構讓測試有清楚的邊界"></a>第四層：用架構讓測試有清楚的邊界</h2><p>測試準不準，也跟程式碼的結構有關。結構清楚，測試才知道該在哪一層驗什麼。</p>
+<ul>
+<li><strong>前端用分層架構。</strong> 頁面、功能元件、共用元件、資料存取各自一層，依賴方向只能由上往下。這樣改一個 hook 或一個 service，影響範圍可以從依賴方向推出來，不會牽動不相干的地方。（依賴方向的細節我在 <a href="/2026/11/22/frontend-dependency-direction/" title="前端元件的依賴方向：改一個檔案，為什麼會影響到不相干的地方">前端元件的依賴方向</a> 有寫。）</li>
+<li><strong>後端用 Clean Architecture。</strong> Domain、Use Case、Adapter、Infrastructure 分開。商業邏輯集中在 use case，可以不依賴資料庫和框架單獨測試；對外的 adapter 再用整合測試和 e2e 驗。</li>
+</ul>
+<p>分層的好處是：<strong>當 AI 在做切片和寫測試時，它能根據層級判斷影響範圍</strong>。改的是 domain，就知道要往上檢查所有用到它的 use case；改的是 UI 元件，就知道要看所有用到這個元件的頁面。沒有清楚的分層，AI（和人）就只能猜。</p>
+<h2 id="第五層：Local-端的完整-E2E-驗證"><a href="#第五層：Local-端的完整-E2E-驗證" class="headerlink" title="第五層：Local 端的完整 E2E 驗證"></a>第五層：Local 端的完整 E2E 驗證</h2><p>程式寫完之後，第一道真正「跑起來」的驗證是在 local。</p>
+<p>這一步我會讓 AI 自己做完整的 e2e：</p>
+<ol>
+<li><strong>自己啟動 backend 和 frontend server。</strong> 啟動方式、port、測試帳號等資訊寫在專案的 profile 裡，AI 照著做，不用每次問我。</li>
+<li><strong>接上 <code>agent-browser</code> 操作真實的瀏覽器。</strong> 開頁面、點按鈕、填表單、截圖，就像真的使用者一樣走一遍流程。</li>
+<li><strong>逐條驗收條件驗證，並且每一條都要有對照組。</strong></li>
+</ol>
+<p>對照組是我覺得提升測試準確性最關鍵的一點。<strong>一個只有「通過」、沒有對照的驗證，可能是一個改動前也會通過的驗證。</strong> 所以每一條都要證明：拿掉這次的改動（例如切回舊的 commit、移除觸發條件），行為會跟著改變。如果新舊版本跑出來一樣，那這個測試其實什麼都沒驗到。</p>
+<p>驗證結果會用統一的狀態表記錄：</p>
+<table>
+<thead>
+<tr>
+<th>狀態</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>✅</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>❌</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>⚠️</td>
+<td>PASS 但需觀察</td>
+</tr>
+<tr>
+<td>⏭️</td>
+<td>SKIP（必附原因）</td>
+</tr>
+<tr>
+<td>⬜</td>
+<td>本機無法模擬（必附原因，以及改用什麼替代驗證）</td>
+</tr>
+</tbody></table>
+<p>⬜ 這個狀態也很重要。本機做不到的事情（例如只有 production 才有的資料、雲端才有的第三方整合），不會被默默跳過，而是明確列出來，變成 staging 或上線後要確認的項目。<strong>誠實標出「沒測到什麼」，本身就是測試準確性的一部分。</strong></p>
+<p>另外，「真實入口」也有明確的定義：使用者或 client 實際會碰到的東西，例如 HTTP endpoint、瀏覽器裡的頁面、CLI 指令、queue job。只呼叫內部函式或只跑 unit test，不算 local 驗證。Unit test 和 CI 結果會另外列，不會拿來充當這一層。</p>
+<h2 id="第六層：AI-co-review，兩個不同-model、清空-context"><a href="#第六層：AI-co-review，兩個不同-model、清空-context" class="headerlink" title="第六層：AI co-review，兩個不同 model、清空 context"></a>第六層：AI co-review，兩個不同 model、清空 context</h2><p>每個切片做完之後，我會再用 AI 協助 co-review。這裡有兩個刻意的設計：</p>
+<h3 id="用兩個不同的-model"><a href="#用兩個不同的-model" class="headerlink" title="用兩個不同的 model"></a>用兩個不同的 model</h3><p>不同 model 的盲點不一樣。有的 model 擅長抓邏輯錯誤，有的對邊界條件比較敏感，有的對安全問題比較警覺。用兩個不同 model 各自 review，比讓同一個 model review 兩次更有機會抓到不同類型的問題。</p>
+<h3 id="清空相關的-context"><a href="#清空相關的-context" class="headerlink" title="清空相關的 context"></a>清空相關的 context</h3><p>這是我覺得更重要的一點。<strong>寫 code 的那個 session 已經跟我討論了很久，它「知道」我們想做什麼，所以它看 code 時會自動補上意圖。</strong> 就像人自己 review 自己的 code 一樣，很難看出問題，因為腦中已經預設它是對的。</p>
+<p>所以 review 用的 subagent 不帶原本的討論內容，只拿到 diff、驗收條件和必要的專案規則。它看到的是 code 實際上做了什麼，而不是我們以為它做了什麼。這樣才能避免 review 被原本的討論影響，變成「確認偏誤」。</p>
+<pre><code class=" mermaid">flowchart LR
+    S[&quot;開發 session&lt;br/&gt;帶著完整討論&quot;] --&gt;|&quot;只交出 diff + 驗收條件&quot;| R1[&quot;Reviewer A&lt;br/&gt;Model X，乾淨 context&quot;]
+    S --&gt;|&quot;只交出 diff + 驗收條件&quot;| R2[&quot;Reviewer B&lt;br/&gt;Model Y，乾淨 context&quot;]
+    R1 --&gt; M[&quot;彙整 findings&lt;br/&gt;逐條確認或駁回&quot;]
+    R2 --&gt; M
+</code></pre>
+
+<p>兩邊的 findings 回來之後，不會照單全收，而是逐條確認：能重現的才修，不成立的寫下理由駁回。AI reviewer 也會出錯，它的錯誤通常跟正確的發現用同樣有自信的語氣講出來，所以這一步一定要有驗證。</p>
+<h2 id="第七層：PR-上的三個-review-agent"><a href="#第七層：PR-上的三個-review-agent" class="headerlink" title="第七層：PR 上的三個 review agent"></a>第七層：PR 上的三個 review agent</h2><p>PR 開出來之後，團隊另外有三個 agent 在 PR 上協助 code review，每個負責的面向不同：</p>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>負責什麼</th>
+<th>攔下的問題</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Model review</td>
+<td>單純用 model 做 code review</td>
+<td>邏輯錯誤、邊界條件、明顯的 bug</td>
+</tr>
+<tr>
+<td>PR 描述完整性</td>
+<td>檢查 PR description 是否完整，例如有沒有架構圖、有沒有 local AC 驗證結果</td>
+<td>「說不清楚改了什麼」、「沒有證據證明驗過」的 PR</td>
+</tr>
+<tr>
+<td>安全性與品質</td>
+<td>整合各家企業公開的驗證方式，整理成安全性與完整性的檢查清單</td>
+<td>安全漏洞、程式碼品質、不符合規範的寫法</td>
+</tr>
+</tbody></table>
+<p>第二個 agent 看起來跟測試無關，但其實它在檢查的是<strong>驗證有沒有被記錄下來</strong>。PR 描述裡要有架構圖、有本地驗證的狀態表、有對照組的結果。少了這些，reviewer 就只能相信作者說「我測過了」。把證據變成 PR 的必要內容，等於把「有沒有驗」從口頭承諾變成可以檢查的東西。</p>
+<p>為了讓 PR 描述穩定地包含這些內容，我也把建 PR 這件事做成 skill：它會先跑 local 驗證、產出狀態表，再根據 diff 產生包含背景、實作方式、架構圖和驗證結果的描述，最後把驗證證據另外貼成一則 PR comment，記錄是針對哪個 commit 驗的。這樣 PR 描述完整性的 agent 在檢查時，需要的東西大多已經在上面了。</p>
+<h2 id="第八層：CI-與-Staging"><a href="#第八層：CI-與-Staging" class="headerlink" title="第八層：CI 與 Staging"></a>第八層：CI 與 Staging</h2><p>前面幾層都過了之後，才會進到 CI 跑完整的測試：unit test、integration test、lint、type check。CI 的角色是<strong>確保這次的改動沒有破壞其他地方</strong>，也就是迴歸測試。前面的 local 驗證聚焦在「這個切片的驗收條件」，CI 則是保護「所有既有的行為」。</p>
+<p>最後部署到 staging 做最終測試。這裡主要驗的是 local 無法模擬的部分，也就是前面標成 ⬜ 的項目：真實的第三方整合、接近 production 的資料量和設定、部署流程本身。確認沒問題之後，才會上 production。</p>
+<h2 id="每一層攔下什麼"><a href="#每一層攔下什麼" class="headerlink" title="每一層攔下什麼"></a>每一層攔下什麼</h2><p>把整個漏斗整理成一張表：</p>
+<table>
+<thead>
+<tr>
+<th>層</th>
+<th>主要攔下的問題</th>
+<th>修正成本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>需求拆解</td>
+<td>對現況的錯誤假設</td>
+<td>極低（還沒寫 code）</td>
+</tr>
+<tr>
+<td>決策表</td>
+<td>方向錯誤、需求模糊</td>
+<td>極低</td>
+</tr>
+<tr>
+<td>切片</td>
+<td>範圍太大、高風險改動混在一起</td>
+<td>低</td>
+</tr>
+<tr>
+<td>分層架構</td>
+<td>影響範圍無法判斷</td>
+<td>低</td>
+</tr>
+<tr>
+<td>Local E2E</td>
+<td>行為不符合驗收條件、測了等於沒測</td>
+<td>中</td>
+</tr>
+<tr>
+<td>AI co-review</td>
+<td>作者自己看不到的邏輯問題</td>
+<td>中</td>
+</tr>
+<tr>
+<td>PR review agents</td>
+<td>安全、品質、證據不完整</td>
+<td>中</td>
+</tr>
+<tr>
+<td>CI</td>
+<td>破壞既有行為</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>Staging</td>
+<td>環境差異、第三方整合</td>
+<td>高</td>
+</tr>
+</tbody></table>
+<p>可以看到，越前面的關卡，修正成本越低。所以與其在 CI 和 staging 堆更多測試，不如把力氣放在前面幾層，讓進到後面的東西本身就比較乾淨。</p>
+<h2 id="幾個實際的心得"><a href="#幾個實際的心得" class="headerlink" title="幾個實際的心得"></a>幾個實際的心得</h2><h3 id="1-測試的準確性，取決於「要驗什麼」有沒有被定義清楚"><a href="#1-測試的準確性，取決於「要驗什麼」有沒有被定義清楚" class="headerlink" title="1. 測試的準確性，取決於「要驗什麼」有沒有被定義清楚"></a>1. 測試的準確性，取決於「要驗什麼」有沒有被定義清楚</h3><p>決策表和切片的驗收條件，就是測試的規格。規格不清楚，測試寫再多也只是在驗證開發者的猜測。</p>
+<h3 id="2-對照組比測試數量重要"><a href="#2-對照組比測試數量重要" class="headerlink" title="2. 對照組比測試數量重要"></a>2. 對照組比測試數量重要</h3><p>十個沒有對照的 ✅，可能不如一個有對照的 ✅。一個測試如果在改動前也會通過，它就沒有在驗證這次的改動。</p>
+<h3 id="3-Review-要刻意製造「不知情」"><a href="#3-Review-要刻意製造「不知情」" class="headerlink" title="3. Review 要刻意製造「不知情」"></a>3. Review 要刻意製造「不知情」</h3><p>人跟 AI 都一樣，知道得越多，越容易幫 code 補上意圖。乾淨的 context、不同的 model，就是在製造一個不知情的 reviewer。</p>
+<h3 id="4-誠實標出沒測到的東西"><a href="#4-誠實標出沒測到的東西" class="headerlink" title="4. 誠實標出沒測到的東西"></a>4. 誠實標出沒測到的東西</h3><p>⬜ 和 ⏭️ 不是失敗，而是資訊。把「沒測到什麼、為什麼、改用什麼驗」寫清楚，後面的人才知道 staging 要特別看哪裡。</p>
+<h3 id="5-AI-負責產出和舉證，人負責判斷和決策"><a href="#5-AI-負責產出和舉證，人負責判斷和決策" class="headerlink" title="5. AI 負責產出和舉證，人負責判斷和決策"></a>5. AI 負責產出和舉證，人負責判斷和決策</h3><p>這是我在 <a href="/2026/10/12/from-ai-coding-to-ai-management/" title="從 AI 寫 Code 到管理 AI：我這兩年對工程師角色變化的觀察">從 AI 寫 Code 到管理 AI</a> 裡提過的原則，在驗證流程裡也一樣適用。AI 可以把現況查清楚、把選項列出來、把驗證跑完、把證據整理好，但「這樣算不算對」、「這個風險能不能接受」，最後還是要由人來判斷。</p>
+<h2 id="結論"><a href="#結論" class="headerlink" title="結論"></a>結論</h2><p>提高測試的準確性，不只是在最後多寫幾個測試，而是從需求一開始就控制它的產生：</p>
+<ul>
+<li>用 subagent 把現況查清楚，讓測試有正確的前提；</li>
+<li>用決策表一次把問題問完，讓測試有明確的依據；</li>
+<li>用切片控制範圍、確認爆炸範圍，讓每個 PR 都能單獨驗證；</li>
+<li>用分層架構讓影響範圍可以被推導；</li>
+<li>用 local e2e 加對照組，證明測試真的有在驗這次的改動；</li>
+<li>用不同 model、乾淨 context 的 review，避免確認偏誤；</li>
+<li>最後才是 CI 和 staging，負責迴歸與環境差異。</li>
+</ul>
+<p>就像漏斗一樣，每一層都不需要完美，但每一層都攔下一部分問題。層層過濾之後，到 production 的東西，才會是我們真正有信心的版本。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%8A%80%E8%A1%93%E6%96%87%E7%AB%A0/" class="category-chain-item">技術文章</a>
+  
+  
+    <span>></span>
+    
+  <a href="/categories/%E6%8A%80%E8%A1%93%E6%96%87%E7%AB%A0/%E5%B7%A5%E7%A8%8B%E5%AF%A6%E8%B8%90/" class="category-chain-item">工程實踐</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/AI-Agent/" class="print-no-link">#AI Agent</a>
+      
+        <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AF%A6%E8%B8%90/" class="print-no-link">#工程實踐</a>
+      
+        <a href="/tags/Claude-Code/" class="print-no-link">#Claude Code</a>
+      
+        <a href="/tags/%E6%B8%AC%E8%A9%A6/" class="print-no-link">#測試</a>
+      
+        <a href="/tags/%E9%A9%97%E8%AD%89/" class="print-no-link">#驗證</a>
+      
+        <a href="/tags/Code-Review/" class="print-no-link">#Code Review</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>如何提高工程測試的準確性：從控制需求開始，用 AI 建一個層層把關的驗證漏斗</div>
+      <div>https://jh0712.github.io/2026/12/11/improve-engineering-test-accuracy/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Kite</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>發布於</div>
+          <div>2026年12月11日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>許可協議</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 姓名標示">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/11/22/frontend-redesign-05-tech-notes/" title="前端改版實戰（五）：技術補充，rewrite、design token、headless hooks 與量測方法">
+                        <span class="hidden-mobile">前端改版實戰（五）：技術補充，rewrite、design token、headless hooks 與量測方法</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目錄</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜尋</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">關鍵字</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/posthog.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">部落格在允許 JavaScript 執行的環境下瀏覽效果更佳</div>
+  </noscript>
+</body>
+</html>
