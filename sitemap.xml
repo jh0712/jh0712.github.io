@@ -2,108 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://jh0712.github.io/resume/index.html</loc>
+    <loc>https://jh0712.github.io/2026/12/11/improve-engineering-test-accuracy/</loc>
     
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2026/09/26/typeless-ai-voice-input/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/about/index.html</loc>
-    
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2026/09/19/claude-code-codex-plugin-integration/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2026/07/31/claude-code-ultracode-workflow-review/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2026/07/26/dead-code-cleanup-in-practice/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2026/10/12/from-ai-coding-to-ai-management/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2026/11/22/frontend-redesign-01-overview/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2026/11/22/frontend-redesign-02-trade-offs/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2026/11/22/frontend-redesign-03-challenges/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2026/11/22/frontend-dependency-direction/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2026/11/22/frontend-redesign-04-ai/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-11</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -112,7 +13,61 @@
   <url>
     <loc>https://jh0712.github.io/2026/11/22/frontend-redesign-05-tech-notes/</loc>
     
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-11-22</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2026/11/22/frontend-redesign-04-ai/</loc>
+    
+    <lastmod>2026-11-22</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2026/11/22/frontend-redesign-03-challenges/</loc>
+    
+    <lastmod>2026-11-22</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2026/11/22/frontend-dependency-direction/</loc>
+    
+    <lastmod>2026-11-22</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2026/11/22/frontend-redesign-02-trade-offs/</loc>
+    
+    <lastmod>2026-11-22</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2026/11/22/frontend-redesign-01-overview/</loc>
+    
+    <lastmod>2026-11-22</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2026/10/12/from-ai-coding-to-ai-management/</loc>
+    
+    <lastmod>2026-10-12</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -121,79 +76,25 @@
   <url>
     <loc>https://jh0712.github.io/2026/10/11/future-of-traditional-news-media/</loc>
     
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-10-11</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>https://jh0712.github.io/2026/12/11/improve-engineering-test-accuracy/</loc>
+    <loc>https://jh0712.github.io/2026/09/26/typeless-ai-voice-input/</loc>
     
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2026/09/20/laravel-chunk-by-id-large-table-scan/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-09-26</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>https://jh0712.github.io/2025/03/19/laravel-scout-elasticsearch-mapping/</loc>
+    <loc>https://jh0712.github.io/resume/</loc>
     
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2025/07/02/linux-swap-memory-management/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2026/09/20/mysql-large-table-ddl-lock-benchmark/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2025/04/19/php-enum-object-conversion/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2025/10/03/restful-api-design-principles/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://jh0712.github.io/2026/08/16/route-cleanup-in-practice/</loc>
-    
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-09-20</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -202,7 +103,106 @@
   <url>
     <loc>https://jh0712.github.io/2026/09/20/ai-agent-mysql-ddl-verification/</loc>
     
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-09-20</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2026/09/20/mysql-large-table-ddl-lock-benchmark/</loc>
+    
+    <lastmod>2026-09-20</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2026/09/20/laravel-chunk-by-id-large-table-scan/</loc>
+    
+    <lastmod>2026-09-20</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2026/09/19/claude-code-codex-plugin-integration/</loc>
+    
+    <lastmod>2026-09-19</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2026/08/16/route-cleanup-in-practice/</loc>
+    
+    <lastmod>2026-08-16</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2026/07/31/claude-code-ultracode-workflow-review/</loc>
+    
+    <lastmod>2026-07-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2026/07/26/dead-code-cleanup-in-practice/</loc>
+    
+    <lastmod>2026-07-26</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/about/</loc>
+    
+    <lastmod>2026-07-25</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2025/10/03/restful-api-design-principles/</loc>
+    
+    <lastmod>2025-10-03</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2025/07/02/linux-swap-memory-management/</loc>
+    
+    <lastmod>2025-07-02</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2025/04/19/php-enum-object-conversion/</loc>
+    
+    <lastmod>2025-04-19</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://jh0712.github.io/2025/03/19/laravel-scout-elasticsearch-mapping/</loc>
+    
+    <lastmod>2025-03-19</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
